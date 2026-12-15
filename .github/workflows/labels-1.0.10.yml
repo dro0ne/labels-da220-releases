@@ -1,0 +1,26 @@
+name: Build and verify Labels 1.0.10
+on:
+  push:
+    branches: ['release/labels-1.0.10']
+permissions:
+  contents: write
+concurrency: labels-release-1-0-10
+jobs:
+  package:
+    if: github.repository == 'dro0ne/labels-da220-releases'
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the print UI and stop and resume behavior
+        run: |
+          node --check app/print.js
+          node test_resume.cjs
+      - name: Build from the pinned 1.0.9 ZIP and test the upgrade
+        run: python -I -B -X utf8 release.py --build
+      - name: Upload the checked ZIP, verify its digest and publish 1.0.10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -B -X utf8 release.py --publish-built
