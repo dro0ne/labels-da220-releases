@@ -6,7 +6,7 @@ REPO='dro0ne/labels-da220-releases'
 VERSION='1.0.13'
 TAG='v'+VERSION
 SOURCE='1.0.12'
-SHA='9822d05cbd577da3bf2f966aa9b68d53fc3a0dcd47fb45a54cd811503499398d'
+SHA='47b2daecb1298044d9bd9f96a993e300180c860026bcce5972a2a4f4ab537136'
 
 ASSET='Labels-DA220-'+VERSION+'.zip'
 GH=shutil.which('gh') or str(Path(os.environ['ProgramFiles'])/'GitHub CLI/gh.exe')
